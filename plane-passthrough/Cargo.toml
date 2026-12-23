@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0
+[package]
+name = "busbar-plane-passthrough"
+version = "1.6.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Transport-agnostic routing and byte-for-byte streaming passthrough plane for Busbar."
+
+[lints]
+workspace = true
+
+[lib]
+name = "busbar_plane_passthrough"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[dependencies]
+busbar-plugin-sdk = { workspace = true }
+serde = { workspace = true }
