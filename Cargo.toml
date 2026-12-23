@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: Apache-2.0
+#
+# Workspace for the transport-agnostic passthrough plane plugin:
+#   - `plane-passthrough`: logic rlib (linked into a busbar distribution or wrapped by the cdylib)
+#   - `plane-passthrough-plugin`: thin cdylib exporting `busbar_plugin` behind `--features dropped-in`
+[workspace]
+resolver = "2"
+members = [
+    "plane-passthrough",
+    "plane-passthrough-plugin",
+]
+
+[workspace.metadata.busbar]
+test-only-features = []
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.98"
+license = "Apache-2.0"
+publish = false
+repository = "https://github.com/GetBusbar/busbar-plane-passthrough"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+needless_update = "allow"
+disallowed_macros = "allow"
+disallowed_methods = "allow"
+disallowed_types = "allow"
+assigning_clones = "deny"
+cloned_instead_of_copied = "deny"
+unnecessary_to_owned = "deny"
+mutex_atomic = "deny"
+rc_buffer = "deny"
+large_stack_arrays = "deny"
+large_futures = "deny"
+
+[workspace.dependencies]
+busbar-plugin-sdk = { git = "https://github.com/GetBusbar/busbar.git", tag = "engine-green", version = "=1.6.0-rc.2", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+
+[patch.crates-io]
+sonic-rs = { git = "https://github.com/MattJackson/sonic-rs", rev = "1241c129cef83686109f820825206f56ff470f67" }
