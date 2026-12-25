@@ -1,0 +1,12 @@
+schema = "busbar.plane.features/1"
+plane = "passthrough"
+
+[[feature]]
+id = "passthrough.routes.match"
+description = "Specificity-ranked route matching by exact path, longest prefix, glob, linear-time regex, or catch-all /*"
+claimed_in = ["README.md"]
+
+[[feature]]
+id = "passthrough.relay.bytes"
+description = "Byte-for-byte passthrough of HTTP/1.1, HTTP/2, unary gRPC, and streaming responses (method, path, query, non-withheld end-to-end headers, body, and response trailers)"
+claimed_in = ["README.md"]

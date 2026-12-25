@@ -37,7 +37,7 @@ large_stack_arrays = "deny"
 large_futures = "deny"
 
 [workspace.dependencies]
-busbar-plugin-sdk = { git = "https://github.com/GetBusbar/busbar.git", tag = "engine-green", version = "=1.6.0-rc.2", features = ["json"] }
+busbar-plugin-sdk = { git = "https://github.com/GetBusbar/busbar.git", rev = "1a25c7a86cb095620590620c8e633127b3c0fcd2", version = "=1.6.0-rc.2", features = ["json"] }
 serde = { version = "1", features = ["derive"] }
 
 [patch.crates-io]
