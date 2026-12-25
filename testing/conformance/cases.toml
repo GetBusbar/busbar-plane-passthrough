@@ -1,0 +1,87 @@
+format = "busbar.conformance.cases/1"
+kind = "plane"
+
+# The engine's R131 scan over every test-reachable file of this repository.
+[source]
+dir = "../.."
+
+[image]
+former_names = ["passthrough"]
+
+[describe]
+name = "busbar-plane-passthrough"
+schema = true
+# The plane states no D_HEAD_READ, so core lends it every client header it does not withhold.
+absent_items = [0x01CA]
+
+# D_ROOT_TERM
+[[describe.items]]
+tag = 0x019E
+body = "passthrough"
+
+# D_REQUIRES_SECTION
+[[describe.items]]
+tag = 0x01B2
+body = "providers"
+
+# D_PROVIDER_PROTOCOL
+[[describe.items]]
+tag = 0x01BC
+body = "passthrough"
+
+# D_UPSTREAM_PATH
+[[describe.items]]
+tag = 0x4002
+body = "/upstreams/*"
+
+# D_GROUP_PATH
+[[describe.items]]
+tag = 0x4003
+body = "/pools/*"
+
+[[open]]
+name = "a route with a match pattern opens"
+settings = { upstreams = { api = { match = "/api/*", provider = "backend" } } }
+expect = "ok"
+
+[[open]]
+name = "a route without a match pattern is refused"
+settings = { upstreams = { api = { provider = "backend" } } }
+expect = "config"
+code = "R_CONFIG"
+
+# Route 1 is the catch-all; CALLER_HOLDER = 1.
+[[plane]]
+name = "matched requests are relayed and the rest are refused"
+settings = { upstreams = { api = { match = "/api/*", provider = "backend" } } }
+
+[[plane.cases]]
+route = 1
+auth = 1
+method = "POST"
+path = "/api/orders"
+headers = [["content-type", "application/octet-stream"]]
+body = { hex = "00 01 7f 80 fe ff" }
+upstream = [["first ", "second"]]
+status = 200
+
+[[plane.cases]]
+route = 1
+auth = 1
+path = "/api/orders"
+upstream = [["ok"]]
+status = 200
+
+# No configured route matches (R_NOT_FOUND).
+[[plane.cases]]
+route = 1
+auth = 1
+path = "/other"
+status = 404
+
+# A dot segment is refused before matching (R_INVALID).
+[[plane.cases]]
+route = 1
+auth = 1
+path = "/api/%2e%2e/admin"
+status = 400

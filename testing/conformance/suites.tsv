@@ -1,0 +1,3 @@
+# <suite-id><TAB><command>, run by the conformance gate (example-private/busbar-ci templates/conformance.yml).
+# kind-plane: the engine's plane kind suite over testing/conformance/cases.toml. No third-party suite judges this plane yet.
+kind-plane	sh .busbar-kind-suite
