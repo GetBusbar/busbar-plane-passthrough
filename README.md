@@ -46,3 +46,7 @@ passthrough:
 Each entry under `passthrough.upstreams` is one route: `match` is required, `provider` (or an inline `url`) or `pool` says where matched requests go, and `strip_prefix` is optional. Pool `members` name these entries.
 
 Do not write routes under `passthrough.routes`. Core reserves `routes` in every plane section for its own per-route settings (`routes.<id>.auth_instances`) and removes it before the plane opens, so entries there never take effect.
+
+## License
+
+Licensed under Apache-2.0. See [LICENSE](LICENSE).
